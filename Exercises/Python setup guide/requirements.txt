@@ -1,0 +1,7 @@
+astropy
+astroquery
+jupyter
+matplotlib
+numpy
+pandas
+scipy
