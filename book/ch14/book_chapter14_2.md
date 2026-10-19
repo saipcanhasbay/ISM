@@ -7,104 +7,104 @@
 Optical depth ($\tau$) is a dimensionless quantity that measures the total opacity along a light ray's line of sight. It combines three physical ingredients: the path length through the medium ($L$), the concentration of particles ($n$), and how effectively each particle interacts with light ($\sigma$). Transmitted intensity decreases exponentially as $I = I_0 e^{-\tau}$, meaning $\tau$ physically counts how many mean free paths of material a photon encounters. When $\tau \ll 1$, the medium is optically thin and largely transparent; when $\tau \gg 1$, it is optically thick and blocks direct transmission. Because astronomical magnitudes use a logarithmic scale, an optical depth of $\tau \approx 1$ translates directly to about one magnitude of extinction ($A \approx 1.086\tau$)
 
 * 📉 **The Astronomical Magnitude Scale:** Apparent magnitude uses an inverted logarithmic scale where smaller (or negative) numbers correspond to brighter objects, and larger numbers correspond to dimmer objects.
-* 🌫️ **Definition of Extinction ($A$):** Interstellar extinction quantifies the dimming of starlight caused by absorption and scattering by interstellar dust along the line of sight[cite: 1].
-* ➕ **Apparent Magnitude Shift:** Because dust dims the light, the star appears fainter, meaning its numerical magnitude increases[cite: 1]:
+* 🌫️ **Definition of Extinction ($A$):** Interstellar extinction quantifies the dimming of starlight caused by absorption and scattering by interstellar dust along the line of sight.
+* ➕ **Apparent Magnitude Shift:** Because dust dims the light, the star appears fainter, meaning its numerical magnitude increases:
   $$m' = m + A$$
-[cite: 1]
-  * $m$: The true apparent magnitude the star would have had without extinction[cite: 1].
-  * $A$: The extinction in magnitudes introduced by the intervening cloud[cite: 1].
-  * $m'$: The observed apparent magnitude[cite: 1].
+
+  * $m$: The true apparent magnitude the star would have had without extinction.
+  * $A$: The extinction in magnitudes introduced by the intervening cloud.
+  * $m'$: The observed apparent magnitude.
 
 ---
 
 ## 2. Integrated Star Counts (Section 14.2.2)
 
 * 📊 **Differential vs. Cumulative Counts:**
-  * $N'(m)\,dm$: The number of stars per unit area with apparent magnitude between $m$ and $m + dm$[cite: 2].
-  * $N(m)$: The cumulative number of stars per unit area brighter than magnitude $m$[cite: 2]:
+  * $N'(m)\,dm$: The number of stars per unit area with apparent magnitude between $m$ and $m + dm$.
+  * $N(m)$: The cumulative number of stars per unit area brighter than magnitude $m$:
     $$N(m) = \int_{-\infty}^{m} N'(m') \, dm'$$
-[cite: 2]
-* 🔭 **Limiting Magnitude ($m_0$):** Every telescope or detector has a faintest threshold $m_0$ that it can register[cite: 2]. In an unobscured field, the total count detected per unit area is[cite: 2]:
+
+* 🔭 **Limiting Magnitude ($m_0$):** Every telescope or detector has a faintest threshold $m_0$ that it can register. In an unobscured field, the total count detected per unit area is:
   $$N(m_0) = \int_{-\infty}^{m_0} N'(m') \, dm'$$
-[cite: 2]
-* 🛑 **Detection Cutoff in an Obscured Region:** A star with intrinsic apparent magnitude $m$ is dimmed to an observed magnitude $m_{\text{obs}} = m + A$[cite: 1, 2]. For the star to remain visible on the plate, it must meet the detection threshold[cite: 2]:
+
+* 🛑 **Detection Cutoff in an Obscured Region:** A star with intrinsic apparent magnitude $m$ is dimmed to an observed magnitude $m_{\text{obs}} = m + A$. For the star to remain visible on the plate, it must meet the detection threshold:
   $$m + A \le m_0 \implies m \le m_0 - A$$
-[cite: 2]
-  Therefore, the number of stars observed through a cloud with extinction $A$ is[cite: 2]:
+
+  Therefore, the number of stars observed through a cloud with extinction $A$ is:
   $$N(m_0 - A) = \int_{-\infty}^{m_0 - A} N'(m') \, dm'$$
-[cite: 2]
+
 * 📏 **Dynamic Range and Limitations ($A \approx 1\text{ to } 6\text{ mag}$):**
-  * **$A < 1\text{ mag}$:** The reduction in star count is too subtle to distinguish reliably from ordinary statistical fluctuations in background star density[cite: 2].
-  * **$A > 6\text{ mag}$:** Almost no background stars are bright enough ($m \le m_0 - A$) to pierce the cloud[cite: 2]. The observed region appears completely blank ($N \approx 0$), making an extinction of $6\text{ mag}$ practically indistinguishable from $20\text{ mag}$ using simple optical counts[cite: 2].
+  * **$A < 1\text{ mag}$:** The reduction in star count is too subtle to distinguish reliably from ordinary statistical fluctuations in background star density.
+  * **$A > 6\text{ mag}$:** Almost no background stars are bright enough ($m \le m_0 - A$) to pierce the cloud. The observed region appears completely blank ($N \approx 0$), making an extinction of $6\text{ mag}$ practically indistinguishable from $20\text{ mag}$ using simple optical counts.
 
 ---
 
 ## 3. Interstellar Reddening and Extinction Ratio (Section 14.2.3)
 
-* 🔵 **Wavelength Dependence:** Interstellar dust grains scatter and absorb shorter wavelengths more efficiently than longer wavelengths, meaning blue light is extinguished more heavily than visual/yellow light ($A_B > A_V$)[cite: 3].
-* 📐 **Two-Filter Distance Modulus:** For visual ($V$) and blue ($B$) filters, the distance modulus equations are[cite: 3]:
+* 🔵 **Wavelength Dependence:** Interstellar dust grains scatter and absorb shorter wavelengths more efficiently than longer wavelengths, meaning blue light is extinguished more heavily than visual/yellow light ($A_B > A_V$).
+* 📐 **Two-Filter Distance Modulus:** For visual ($V$) and blue ($B$) filters, the distance modulus equations are:
   $$m_V = M_V + 5\log\left(\frac{r}{10\text{ pc}}\right) + A_V$$
-[cite: 3]
+
   $$m_B = M_B + 5\log\left(\frac{r}{10\text{ pc}}\right) + A_B$$
-[cite: 3]
-* 🌈 **Eliminating the Distance Term:** Subtracting equation (14.8a) from (14.8b) causes the distance term $5\log(r/10\text{ pc})$ to cancel completely[cite: 3]:
+
+* 🌈 **Eliminating the Distance Term:** Subtracting equation (14.8a) from (14.8b) causes the distance term $5\log(r/10\text{ pc})$ to cancel completely:
   $$(m_B - m_V) = (M_B - M_V) + (A_B - A_V)$$
-[cite: 3]
-  * $(m_B - m_V)$: The observed color index directly measured with a telescope[cite: 3].
-  * $(M_B - M_V)$: The intrinsic color index of the star, determined by identifying its spectral type from narrow absorption lines (which are unaffected by dust)[cite: 3].
-  * $(A_B - A_V)$: The **color excess** (reddening), representing how much redder the star appears due to interstellar dust[cite: 3].
+
+  * $(m_B - m_V)$: The observed color index directly measured with a telescope.
+  * $(M_B - M_V)$: The intrinsic color index of the star, determined by identifying its spectral type from narrow absorption lines (which are unaffected by dust).
+  * $(A_B - A_V)$: The **color excess** (reddening), representing how much redder the star appears due to interstellar dust.
 * ⚖️ **Dust Column Density ($N_D$) and the Ratio $R$:**
-  * Both $A_V$ and $A_B$ scale directly with the total dust column density along the line of sight ($N_D$)[cite: 3]:
+  * Both $A_V$ and $A_B$ scale directly with the total dust column density along the line of sight ($N_D$):
     $$A_V = k_V N_D, \quad A_B = k_B N_D$$
-[cite: 3]
-  * The **ratio of total-to-selective extinction** is defined as[cite: 3]:
+
+  * The **ratio of total-to-selective extinction** is defined as:
     $$R = \frac{A_V}{A_B - A_V} = \frac{k_V N_D}{(k_B - k_V)N_D} = \frac{k_V}{k_B - k_V}$$
-[cite: 3]
-  * Because $N_D$ cancels out, $R$ depends solely on dust grain properties (size and composition), not on the thickness of the dust cloud[cite: 3].
-  * In the diffuse interstellar medium across most of the Milky Way, $R \approx 3.1$[cite: 3].
+
+  * Because $N_D$ cancels out, $R$ depends solely on dust grain properties (size and composition), not on the thickness of the dust cloud.
+  * In the diffuse interstellar medium across most of the Milky Way, $R \approx 3.1$.
 
 ---
 
 ## 4. Worked Example: Spectroscopic Parallax with Extinction
 
 ### Problem Statement
-Suppose we observe a B5 star with known absolute magnitude $M_V = -0.9$ and intrinsic color $(B - V)_0 = (M_B - M_V) = -0.17$[cite: 4]. Its observed apparent magnitudes are $m_B = 11.0$ and $m_V = 10.0$[cite: 4]. Determine the visual extinction $A_V$ and the true distance $r$ to the star[cite: 4].
+Suppose we observe a B5 star with known absolute magnitude $M_V = -0.9$ and intrinsic color $(B - V)_0 = (M_B - M_V) = -0.17$. Its observed apparent magnitudes are $m_B = 11.0$ and $m_V = 10.0$. Determine the visual extinction $A_V$ and the true distance $r$ to the star.
 
 ### Step-by-Step Solution
 
 1. 🔍 **Calculate the Color Excess $(A_B - A_V)$:**
-   Using equation (14.9)[cite: 3, 4]:
+   Using equation (14.9):
    $$(m_B - m_V) = (M_B - M_V) + (A_B - A_V)$$
-[cite: 3]
+
    $$(11.0 - 10.0) = -0.17 + (A_B - A_V)$$
-[cite: 4]
+
    $$1.0 = -0.17 + (A_B - A_V)$$
    $$(A_B - A_V) = 1.0 - (-0.17) = 1.17\text{ mag}$$
-[cite: 3, 4]
+
 
 2. 🌫️ **Determine the Visual Extinction ($A_V$):**
-   Using the total-to-selective extinction ratio with the standard Milky Way value $R = 3.1$[cite: 3, 4]:
+   Using the total-to-selective extinction ratio with the standard Milky Way value $R = 3.1$:
    $$A_V = R(A_B - A_V)$$
-[cite: 3, 4]
+
    $$A_V = 3.1 \times 1.17\text{ mag} \approx 3.6\text{ mag}$$
-[cite: 3, 4]
+
 
 3. 📍 **Solve for the True Distance ($r$):**
-   Substitute $m_V$, $M_V$, and $A_V$ into the visual distance modulus equation (14.8a)[cite: 3, 4]:
+   Substitute $m_V$, $M_V$, and $A_V$ into the visual distance modulus equation (14.8a):
    $$5\log_{10}\left(\frac{r}{10\text{ pc}}\right) = m_V - M_V - A_V$$
-[cite: 4]
+
    $$5\log_{10}\left(\frac{r}{10\text{ pc}}\right) = 10.0 - (-0.9) - 3.6 = 7.3$$
-[cite: 4]
+
    
-   Divide both sides by $5$[cite: 4]:
+   Divide both sides by $5$:
    $$\log_{10}\left(\frac{r}{10\text{ pc}}\right) = \frac{7.3}{5} = 1.46$$
    
-   Exponentiate using base 10[cite: 4]:
+   Exponentiate using base 10:
    $$\frac{r}{10\text{ pc}} = 10^{1.46} \approx 28.84$$
    $$r = 10\text{ pc} \times 28.84 \approx 288\text{ pc} \approx 280\text{ pc}$$
-[cite: 4]
 
-> *(Note: The lines `$A = m - M - 5\log(r/10\text{ pc}) = 9.2 + 0.9 - 5\log(40) = 2.1\text{ mag}$` printed at the beginning of Example 14.2 in some textbook editions are errata accidentally inserted from another problem and should be skipped[cite: 4].)*
+
+> *(Note: The lines `$A = m - M - 5\log(r/10\text{ pc}) = 9.2 + 0.9 - 5\log(40) = 2.1\text{ mag}$` printed at the beginning of Example 14.2 in some textbook editions are errata accidentally inserted from another problem and should be skipped.)*
 
 
 ## 5 Extinction Curves (Section 14.2.4)
